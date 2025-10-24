@@ -25,6 +25,9 @@ public class MainManager : MonoBehaviour
         const float step = 0.6f;
         int perLine = Mathf.FloorToInt(4.0f / step);
         
+        ScoreText.text = " Player: " + UserData.Instance.playerName + " " +
+                         $"Score : {m_Points}";
+
         int[] pointCountArray = new [] {1,1,2,2,5,5};
         for (int i = 0; i < LineCount; ++i)
         {
@@ -64,8 +67,9 @@ public class MainManager : MonoBehaviour
 
     void AddPoint(int point)
     {
+        ScoreText.text = " Player: " + UserData.Instance.playerName + " " +
+                         $"Score : {m_Points}";
         m_Points += point;
-        ScoreText.text = $"Score : {m_Points}";
     }
 
     public void GameOver()
