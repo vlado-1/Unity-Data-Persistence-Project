@@ -15,7 +15,6 @@ public class MainManager : MonoBehaviour
     
     private bool m_Started = false;
     private int m_Points;
-    
     private bool m_GameOver = false;
 
     
@@ -25,8 +24,10 @@ public class MainManager : MonoBehaviour
         const float step = 0.6f;
         int perLine = Mathf.FloorToInt(4.0f / step);
         
-        ScoreText.text = " Player: " + UserData.Instance.playerName + " " +
-                         $"Score : {m_Points}";
+
+
+        ScoreText.text = $"Score : {m_Points} " + 
+                         UserData.Instance.playerName + $": {UserData.Instance.highScore}";
 
         int[] pointCountArray = new [] {1,1,2,2,5,5};
         for (int i = 0; i < LineCount; ++i)
@@ -67,14 +68,15 @@ public class MainManager : MonoBehaviour
 
     void AddPoint(int point)
     {
-        ScoreText.text = " Player: " + UserData.Instance.playerName + " " +
-                         $"Score : {m_Points}";
+        ScoreText.text = $"Score : {m_Points} " + 
+                         UserData.Instance.playerName + $": {UserData.Instance.highScore}";
         m_Points += point;
     }
 
     public void GameOver()
     {
         m_GameOver = true;
+        UserData.Instance.SaveHighScore(m_Points);
         GameOverText.SetActive(true);
     }
 }
