@@ -4,11 +4,11 @@ public class EnterName : MonoBehaviour
 {
     public void SetPlayerName(string name)
     {
-        if (!name.Equals(UserData.Instance.playerName))
+        if (!name.Equals(UserData.Instance.data.playerName))
         {
-            UserData.Instance.highScore = 0;
+            UserData.Instance.data.highScore = 0;
         }
         
-        UserData.Instance.playerName = name;
+        UserData.Instance.data.playerName = name;
     }
 }

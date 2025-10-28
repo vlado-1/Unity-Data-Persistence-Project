@@ -1,12 +1,11 @@
 using System.IO;
 using UnityEngine;
-using UnityEngine.Assertions.Must;
+using User.ScoreData;
 
 public class UserData : MonoBehaviour
 {
     public static UserData Instance;
-    public string playerName;
-    public int highScore;
+    public ScoreData data;
     public void Awake()
     {
         if (Instance != null)
@@ -19,26 +18,15 @@ public class UserData : MonoBehaviour
         LoadHighScore();
         DontDestroyOnLoad(gameObject);
     }
-
-    [System.Serializable]
-    public class ScoreData
-    {
-        public int highScore;
-        public string playerName;
-    }
-
     public void SaveHighScore(int newScore)
     {
-        if (newScore <= highScore)
+        if (newScore <= data.highScore)
         {
             return;
         }
 
-        ScoreData data = new ScoreData();
-        highScore = newScore;
-        data.highScore = highScore;
-        data.playerName = playerName;
-
+        data.highScore = newScore;
+        
         string json = JsonUtility.ToJson(data);
 
         File.WriteAllText(Application.persistentDataPath + "/userdata.json", json);
@@ -51,10 +39,11 @@ public class UserData : MonoBehaviour
         if (File.Exists(path))
         {
             string json = File.ReadAllText(path);
-            ScoreData data = JsonUtility.FromJson<ScoreData>(json);
-
-            highScore = data.highScore;
-            playerName = data.playerName;
+            data = JsonUtility.FromJson<ScoreData>(json);
+        }
+        else
+        {
+            data = new ScoreData();
         }
     }
 }

@@ -27,7 +27,7 @@ public class MainManager : MonoBehaviour
 
 
         ScoreText.text = $"Score : {m_Points} " + 
-                         UserData.Instance.playerName + $": {UserData.Instance.highScore}";
+                         UserData.Instance.data.playerName + $": {UserData.Instance.data.highScore}";
 
         int[] pointCountArray = new [] {1,1,2,2,5,5};
         for (int i = 0; i < LineCount; ++i)
@@ -69,7 +69,7 @@ public class MainManager : MonoBehaviour
     void AddPoint(int point)
     {
         ScoreText.text = $"Score : {m_Points} " + 
-                         UserData.Instance.playerName + $": {UserData.Instance.highScore}";
+                         UserData.Instance.data.playerName + $": {UserData.Instance.data.highScore}";
         m_Points += point;
     }
 
