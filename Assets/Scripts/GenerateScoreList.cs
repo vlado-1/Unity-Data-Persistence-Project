@@ -11,19 +11,28 @@ public class GenerateScoreList : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        int position = 0;
         string gap = "";
-        scoreList = new ScoreData[1];
-        scoreList[0] = UserData.Instance.data;
+        scoreList = UserData.Instance.dataList.ToArray();
 
         list.GetComponent<TMP_Text>().text = "Player \t Score\n";
         foreach (ScoreData scoreData in scoreList)
         {
+            if (position > 5)
+            {
+                break;
+            }
+            gap = "";
             for (int i = 0; i < 20 - scoreData.playerName.Length; i++)
             {
                 gap += " ";
             }
-            
-            list.GetComponent<TMP_Text>().text += scoreData.playerName + gap + scoreData.highScore + "\n";
+            position += 1;
+            list.GetComponent<TMP_Text>().text += $"{position}. " 
+                                                + scoreData.playerName 
+                                                + gap 
+                                                + scoreData.highScore 
+                                                + "\n";
         }
        
     }
