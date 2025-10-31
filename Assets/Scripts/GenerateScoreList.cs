@@ -1,38 +1,29 @@
+using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using User.ScoreData;
 
 public class GenerateScoreList : MonoBehaviour
 {
-    ScoreData[] scoreList;
-    public GameObject list;
+    ScoreData[] scoreArray;
+    public GameObject nameList;
+    public GameObject scoreList;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        int position = 0;
-        string gap = "";
-        scoreList = UserData.Instance.dataList.ToArray();
+        scoreArray = UserData.Instance.dataList.ToArray();
+        ScoreData scoreData;
 
-        list.GetComponent<TMP_Text>().text = "Player \t Score\n";
-        foreach (ScoreData scoreData in scoreList)
+        nameList.GetComponent<TMP_Text>().text = "Player\n";
+        scoreList.GetComponent<TMP_Text>().text = "Score\n";
+        for (int i = 0; i < Math.Min(scoreArray.Length, 5); i++)
         {
-            if (position > 5)
-            {
-                break;
-            }
-            gap = "";
-            for (int i = 0; i < 20 - scoreData.playerName.Length; i++)
-            {
-                gap += " ";
-            }
-            position += 1;
-            list.GetComponent<TMP_Text>().text += $"{position}. " 
-                                                + scoreData.playerName 
-                                                + gap 
-                                                + scoreData.highScore 
+            scoreData = scoreArray[i];
+            nameList.GetComponent<TMP_Text>().text += $"{i + 1}. "
+                                                + scoreData.playerName
                                                 + "\n";
+            scoreList.GetComponent<TMP_Text>().text += scoreData.highScore + "\n";
         }
        
     }

@@ -31,14 +31,11 @@ public class UserData : MonoBehaviour
         }
 
         data.highScore = newScore;
-
         dataList.Add(data);
-        dataList.Sort(CompareScores);
         scoreDataList = new ScoreDataList();
         scoreDataList.scoreDataArray = dataList.ToArray();
 
         string json = JsonUtility.ToJson(scoreDataList);
-
         File.WriteAllText(Application.persistentDataPath + "/userdata.json", json);
     }
 
@@ -52,6 +49,9 @@ public class UserData : MonoBehaviour
             string json = File.ReadAllText(path);
             scoreDataList = JsonUtility.FromJson<ScoreDataList>(json);
             dataList = new List<ScoreData>(scoreDataList.scoreDataArray);
+            // Sort list so first score is highest
+            dataList.Sort(CompareScores);
+
             if (dataList.Count > 0)
             {
                 data = dataList[0];
