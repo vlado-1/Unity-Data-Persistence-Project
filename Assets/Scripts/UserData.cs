@@ -32,6 +32,7 @@ public class UserData : MonoBehaviour
 
         data.highScore = newScore;
         dataList.Add(data);
+        dataList.Sort(CompareScores);
         scoreDataList = new ScoreDataList();
         scoreDataList.scoreDataArray = dataList.ToArray();
 

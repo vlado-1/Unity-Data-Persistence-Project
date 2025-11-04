@@ -68,9 +68,9 @@ public class MainManager : MonoBehaviour
 
     void AddPoint(int point)
     {
+        m_Points += point;
         ScoreText.text = $"Score : {m_Points} " + 
                          UserData.Instance.data.playerName + $": {UserData.Instance.data.highScore}";
-        m_Points += point;
     }
 
     public void GameOver()
